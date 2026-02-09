@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE CELLAR | Dignity of Diabetes</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .cellar-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            opacity: 0.6;
+            transition: 0.5s;
+            filter: grayscale(1);
+        }
+
+        .game-icon:hover {
+            opacity: 1;
+            filter: grayscale(0) drop-shadow(0 0 15px var(--accent-color));
+            transform: scale(1.1);
+        }
+
+        .cellar-title {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: var(--sub-text);
+            letter-spacing: 0.3em;
+        }
+    </style>
+</head>
+
+<body style="overflow: hidden;">
+
+    <main class="container cellar-content">
+        <a href="memory/index.html" class="game-icon">
+            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+        </a>
+        <div class="cellar-title">悪意の地下室</div>
+        <p style="font-size: 0.7rem; color: #444; margin-top: 1rem;">THE CELLAR: GAME STORAGE</p>
+
+        <div style="margin-top: 5rem;">
+            <a href="../index.html" style="color: var(--sub-text); text-decoration: none; font-size: 0.8rem;">←
+                地上に戻る</a>
+        </div>
+    </main>
+
+</body>
+
+</html>

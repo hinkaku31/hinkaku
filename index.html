@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME (品格) | Dignity of Diabetes</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* 背景画像のモバイル完全視認対応 */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/img/pci-evidence.webp');
+            /* contain: 画像全体を画面幅に合わせて表示し、見切れを防ぐ */
+            background-size: contain;
+            /* ヘッダーの下から画像が始まるように位置を調整 */
+            background-position: center 80px; 
+            background-repeat: no-repeat;
+            opacity: 0.18;
+            z-index: -1;
+            filter: grayscale(100%);
+            pointer-events: none;
+            background-color: #0a0a0a;
+        }
+
+        /* PCなど横長画面用の表示最適化 */
+        @media (min-aspect-ratio: 1/1) {
+            body::before {
+                background-size: cover;
+                background-position: center center;
+            }
+        }
+
+        /* YouTubeレスポンシブ対応 */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border: 1px solid #333;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* モバイルレイアウトのタイポグラフィ微調整 */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.35rem !important; line-height: 1.5; padding: 0 0.5rem; word-break: break-all; }
+            .container { padding: 1.5rem 1rem; }
+            #hero p { font-size: 0.95rem !important; margin-bottom: 2rem !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <span class="nav-title">HOME</span>
+                <span class="nav-subtitle">品格</span>
+            </a>
+            <a href="logic.html" class="nav-item">
+                <span class="nav-title">GUIDELINE</span>
+                <span class="nav-subtitle">厚生労働省ガイドライン</span>
+            </a>
+            <a href="log.html" class="nav-item">
+                <span class="nav-title">ARCHIVE</span>
+                <span class="nav-subtitle">アーカイブ</span>
+            </a>
+            <a href="the-gear.html" class="nav-item">
+                <span class="nav-title">FAVORITES</span>
+                <span class="nav-subtitle">お気に入り・愛用品</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="hero">
+            <h1 style="text-align: center; margin-bottom: 2rem;">糖質制限に騙され糖尿病。<br>
+                <span style="font-size: 0.5em; color: var(--sub-text); letter-spacing: 0.1em; display: block; margin-top: 0.5rem;">Deceived by Keto, Destroyed by Diabetes.</span>
+            </h1>
+
+            <p style="text-align: center; font-size: 1.1rem; color: var(--accent-color); margin-bottom: 3rem; letter-spacing: 0.05em; font-weight: bold;">
+                足から腐るって聞いてたのに、心臓から腐りました。
+            </p>
+
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/sgJg6H23kV8" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+
+            <div style="margin-top: 4rem; padding: 2.5rem; border-left: 2px solid var(--accent-color); background: rgba(255,255,255,0.02); line-height: 2;">
+                <p style="font-size: 0.95rem;">
+                    過度な糖質制限で糖尿病。<br>
+                    医者には重度の精神病と誤診。<br>
+                    ネットに縋ってもただの情報詐欺。<br>
+                    死ぬほどの激痛にのたうち回り病院を転々。<br>
+                    結果、冠動脈完全閉塞1本と心筋梗塞1本。当時31歳。
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <div class="cellar-trigger">
+        <a href="the-cellar/index.html" style="text-decoration: none; font-size: 1.5rem;">💊</a>
+    </div>
+
+    <footer style="padding: 4rem 1rem; text-align: center; font-size: 0.8rem; color: var(--sub-text);">
+        &copy; 2026 Dignity of Diabetes. All rights reserved.
+    </footer>
+
+</body>
+
+</html>

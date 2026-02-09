@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUIDELINE (厚生労働省ガイドライン) | Dignity of Diabetes</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .guideline-section {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 2px solid var(--accent-color);
+            padding: 2rem;
+            margin: 2rem 0 4rem 0;
+            line-height: 1.8;
+        }
+
+        .guideline-header {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+            line-height: 1.5;
+            font-weight: bold;
+        }
+
+        .simulator-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid #333;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .simulator-card::before {
+            content: "BIOLOGICAL ANALYSIS SYSTEM v3.5";
+            position: absolute; top: 0.5rem; right: 0.5rem;
+            font-size: 0.6rem; color: #444; letter-spacing: 0.1em;
+        }
+
+        .sim-header {
+            font-size: 0.8rem; color: var(--accent-color);
+            border-bottom: 1px solid #222; padding-bottom: 0.5rem;
+            margin-bottom: 2rem; letter-spacing: 0.2em;
+        }
+
+        .sim-main-layout {
+            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem;
+        }
+
+        @media (max-width: 850px) { .sim-main-layout { grid-template-columns: 1fr; } }
+
+        .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        .input-field label { display: block; font-size: 0.7rem; color: var(--sub-text); margin-bottom: 0.5rem; }
+        .input-field input {
+            width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid #444;
+            color: #fff; padding: 0.8rem; font-family: var(--font-main); font-size: 1.2rem; outline: none;
+        }
+        .input-field input:focus { border-color: var(--accent-color); }
+
+        .result-area { border-top: 1px solid #222; padding-top: 1.5rem; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .bmi-display { margin-bottom: 1.5rem; }
+        .value-row { display: flex; align-items: baseline; gap: 1rem; }
+        .value-red { font-size: 3rem; color: var(--accent-color); line-height: 1; }
+        .status-tag { font-size: 0.9rem; padding: 0.2rem 0.8rem; border: 1px solid var(--accent-color); color: var(--accent-color); }
+
+        .steps-list { list-style: none; padding: 0; margin: 0; }
+        .step-item { margin-bottom: 1rem; padding: 0.8rem; background: rgba(255,255,255,0.01); border-left: 2px solid var(--accent-color); }
+        .step-label { font-size: 0.9rem; color: var(--text-color); }
+        .step-label strong { color: var(--accent-color); font-size: 1.1rem; }
+
+        .bmi-ranking { background: rgba(0, 0, 0, 0.2); border: 1px solid #222; padding: 1rem; }
+        .ranking-header { font-size: 0.7rem; color: var(--sub-text); margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 0.3rem; }
+        
+        .rank-item {
+            display: grid; grid-template-columns: 90px 1fr;
+            font-size: 0.75rem; padding: 0.6rem; border-bottom: 1px solid #111;
+            color: #666; transition: 0.3s;
+        }
+        .rank-info { display: flex; flex-direction: column; text-align: right; }
+        .rank-range-kg { color: #aaa; font-size: 0.8rem; }
+        .rank-range-bmi { color: #444; font-size: 0.65rem; }
+
+        .rank-item.highlight {
+            color: #fff; background: rgba(179, 0, 0, 0.15); border-left: 3px solid var(--accent-color);
+        }
+        .rank-item.highlight .rank-range-kg { color: var(--accent-color); font-weight: bold; }
+
+        .current-marker { color: var(--accent-color); font-weight: bold; font-size: 0.6rem; display: block; margin-bottom: 2px; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item"><span class="nav-title">HOME</span><span class="nav-subtitle">宣戦布告</span></a>
+            <a href="logic.html" class="nav-item"><span class="nav-title">GUIDELINE</span><span class="nav-subtitle">厚生労働省ガイドライン</span></a>
+            <a href="log.html" class="nav-item"><span class="nav-title">ARCHIVE</span><span class="nav-subtitle">アーカイブ</span></a>
+            <a href="the-gear.html" class="nav-item"><span class="nav-title">FAVORITES</span><span class="nav-subtitle">お気に入り・愛用品</span></a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 style="text-align: center; margin-bottom: 4rem;">GUIDELINE<br>
+            <span style="font-size: 0.5em; color: var(--sub-text);">厚生労働省ガイドライン</span>
+        </h1>
+
+        <section class="guideline-section">
+            <h2 class="guideline-header">糖尿病治療の根本は、適切な体重管理（BMI）と、身体活動（運動）の継続である。</h2>
+            
+            <div style="font-size: 0.9rem; color: var(--text-color);">
+                <p style="margin-bottom: 1.5rem;">
+                    <strong>■ 目標とするBMIの範囲（18歳〜）</strong><br>
+                    厚生労働省「日本人の食事摂取基準」では、死亡率が最も低い数値を参考に、以下の目標範囲を設定している。<br>
+                    <span style="color: var(--sub-text);">・18〜49歳：</span> <strong>18.5 〜 24.9</strong> | <span style="color: var(--sub-text);">・50〜64歳：</span> <strong>20.0 〜 24.9</strong>
+                </p>
+
+                <p style="margin-bottom: 1.5rem;">
+                    <strong>■ 身体活動・運動の基準</strong><br>
+                    「健康づくりのための身体活動・運動ガイド 2023」による、生活習慣病予防の推奨基準。<br>
+                    <span style="color: var(--sub-text);">・歩数：</span> 1日 <strong>8,000歩以上</strong>。<br>
+                    <span style="color: var(--sub-text);">・筋力トレ：</span> 週 <strong>2〜3回</strong> 。
+                </p>
+
+                <p style="font-size: 0.8rem; color: var(--sub-text); border-top: 1px solid #222; padding-top: 1rem; margin-top: 2rem;">
+                    — 厚生労働省：e-ヘルスネット 及び 身体活動基準2023 より
+                </p>
+            </div>
+        </section>
+
+        <div class="simulator-card">
+            <h2 class="sim-header">BMI & WEIGHT ANALYSIS SYSTEM</h2>
+            <div class="sim-main-layout">
+                
+                <div class="sim-left">
+                    <div class="input-group">
+                        <div class="input-field"><label>HEIGHT (cm)</label><input type="number" id="height" placeholder="170"></div>
+                        <div class="input-field"><label>WEIGHT (kg)</label><input type="number" id="weight" placeholder="70"></div>
+                    </div>
+
+                    <div id="result-area" class="result-area" style="display: none;">
+                        <div class="bmi-display">
+                            <div class="value-row">
+                                <span id="bmi-value" class="value-red">--.-</span>
+                                <span id="bmi-status" class="status-tag">---</span>
+                            </div>
+                        </div>
+                        <div class="steps-container">
+                            <span style="font-size: 0.7rem; color: var(--sub-text); letter-spacing: 0.1em;">OBJECTIVE STEPS (改善への道標)</span>
+                            <ul id="weight-steps" class="steps-list" style="margin-top: 1rem;">
+                                </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-right">
+                    <div class="bmi-ranking">
+                        <div class="ranking-header">BMI RANKING & TARGET WEIGHT RANGE</div>
+                        <div id="ranking-list">
+                            <div class="rank-item" data-min="40" data-max="999"><span>肥満(4度)</span><div class="rank-info"><span class="rank-range-kg">-- kg ~</span><span class="rank-range-bmi">BMI 40.0 ~</span></div></div>
+                            <div class="rank-item" data-min="35" data-max="40"><span>肥満(3度)</span><div class="rank-info"><span class="rank-range-kg">-- kg</span><span class="rank-range-bmi">BMI 35.0 - 40.0</span></div></div>
+                            <div class="rank-item" data-min="30" data-max="35"><span>肥満(2度)</span><div class="rank-info"><span class="rank-range-kg">-- kg</span><span class="rank-range-bmi">BMI 30.0 - 35.0</span></div></div>
+                            <div class="rank-item" data-min="25" data-max="30"><span>肥満(1度)</span><div class="rank-info"><span class="rank-range-kg">-- kg</span><span class="rank-range-bmi">BMI 25.0 - 30.0</span></div></div>
+                            <div class="rank-item" data-min="22" data-max="22.1" style="border-top: 1px solid var(--accent-color); border-bottom: 1px solid var(--accent-color);">
+                                <span>適正体重</span><div class="rank-info"><span class="rank-range-kg">-- kg</span><span class="rank-range-bmi">BMI 22.0 (理想)</span></div>
+                            </div>
+                            <div class="rank-item" data-min="18.5" data-max="25"><span>普通体重</span><div class="rank-info"><span class="rank-range-kg">-- kg</span><span class="rank-range-bmi">BMI 18.5 - 25.0</span></div></div>
+                            <div class="rank-item" data-min="0" data-max="18.5"><span>低体重</span><div class="rank-info"><span class="rank-range-kg">~ -- kg</span><span class="rank-range-bmi">~ BMI 18.5</span></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p style="margin-top: 3rem; color: var(--sub-text); font-size: 0.9rem; text-align: right;">
+            ※統計は嘘をつかないが、個別の絶望には無関心である。
+        </p>
+    </main>
+
+    <script>
+        const heightInput = document.getElementById('height');
+        const weightInput = document.getElementById('weight');
+        const resultArea = document.getElementById('result-area');
+        const bmiValue = document.getElementById('bmi-value');
+        const bmiStatus = document.getElementById('bmi-status');
+        const weightSteps = document.getElementById('weight-steps');
+        const rankItems = document.querySelectorAll('.rank-item');
+
+        function calculate() {
+            const h = parseFloat(heightInput.value) / 100;
+            const w = parseFloat(weightInput.value);
+
+            if (h > 0 && w > 0) {
+                const bmi = w / (h * h);
+                bmiValue.textContent = bmi.toFixed(1);
+                resultArea.style.display = 'block';
+
+                let status = "";
+                if (bmi < 18.5) status = "低体重";
+                else if (bmi < 25) status = "普通体重";
+                else if (bmi < 30) status = "肥満(1度)";
+                else if (bmi < 35) status = "肥満(2度)";
+                else if (bmi < 40) status = "肥満(3度)";
+                else status = "肥満(4度)";
+                bmiStatus.textContent = status;
+
+                weightSteps.innerHTML = '';
+                const targets = [
+                    { b: 25.0, label: "「普通体重」の境界まで" },
+                    { b: 22.0, label: "「適正体重」の理想まで" }
+                ];
+
+                targets.forEach(t => {
+                    const tW = t.b * (h * h);
+                    const diff = w - tW;
+                    if (Math.abs(diff) > 0.1) {
+                        const li = document.createElement('li');
+                        li.className = 'step-item';
+                        const action = diff > 0 ? "減量" : "増量";
+                        li.innerHTML = `<span class="step-label">${t.label} あと <strong>${Math.abs(diff).toFixed(1)}</strong> kg の${action}</span>`;
+                        weightSteps.appendChild(li);
+                    }
+                });
+                
+                if(weightSteps.innerHTML === '') {
+                    weightSteps.innerHTML = '<li class="step-item"><span class="step-label">現在、理想的な数値を維持しています。</span></li>';
+                }
+
+                rankItems.forEach(item => {
+                    const minB = parseFloat(item.dataset.min);
+                    const maxB = parseFloat(item.dataset.max);
+                    const kgSpan = item.querySelector('.rank-range-kg');
+                    
+                    if (minB === 0) kgSpan.textContent = `~ ${(maxB * h * h).toFixed(1)} kg`;
+                    else if (maxB > 100) kgSpan.textContent = `${(minB * h * h).toFixed(1)} kg ~`;
+                    else if (minB === 22) kgSpan.textContent = `${(minB * h * h).toFixed(1)} kg`;
+                    else kgSpan.textContent = `${(minB * h * h).toFixed(1)} - ${(maxB * h * h).toFixed(1)} kg`;
+
+                    item.classList.remove('highlight');
+                    const marker = item.querySelector('.current-marker');
+                    if (marker) marker.remove();
+
+                    if (bmi >= minB && bmi < maxB) {
+                        item.classList.add('highlight');
+                        const m = document.createElement('span');
+                        m.className = 'current-marker'; m.textContent = 'YOU ARE HERE';
+                        item.querySelector('span').prepend(m);
+                    }
+                });
+            } else {
+                resultArea.style.display = 'none';
+            }
+        }
+
+        heightInput.addEventListener('input', calculate);
+        weightInput.addEventListener('input', calculate);
+    </script>
+</body>
+</html>
